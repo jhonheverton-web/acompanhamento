@@ -27,7 +27,7 @@ main{display:flex;flex-direction:column;gap:18px;padding-bottom:48px}
 th,td{text-align:right;padding:10px;border-bottom:1px solid var(--ln);white-space:nowrap}th{color:var(--mu);font-weight:600;font-size:13px}th:first-child,td:first-child{text-align:left;padding-left:0}
 tr:last-child td{border:0}.vz{color:var(--mu);padding:20px 0}
 #app.ld main>:not(.per):not(.dt){opacity:.45}
-@media(max-width:760px){header>div,main{padding-left:16px;padding-right:16px}.k4{grid-template-columns:1fr 1fr}.gr{grid-template-columns:1fr}.top b{font-size:27px}.cd{padding:14px}.cd b{font-size:22px}.top .cd b{font-size:27px}.per button{padding:10px 12px}.dt input{flex:1;min-width:0}}
+@media(max-width:760px){header>div,main{padding-left:16px;padding-right:16px}.k4{grid-template-columns:1fr 1fr}.gr{grid-template-columns:1fr}.top b{font-size:27px}.cd{padding:14px}.cd b{font-size:22px}.top .cd b{font-size:23px}.per button{padding:10px 12px}.dt input{flex:1;min-width:0}}
 </style></head><body>
 <form id="lg"><h1>Espaço Natureza</h1><p>Acompanhamento dos anúncios</p>
 <input id="u" placeholder="Usuário" aria-label="Usuário" autocomplete="username" autocapitalize="none"><input id="p" type="password" placeholder="Senha" aria-label="Senha" autocomplete="current-password">
@@ -64,11 +64,12 @@ function pinta(j){const t=j.tot,q=new Date(j.at).toLocaleString('pt-BR',{timeZon
  barra('g1',j.dias,'gasto',R);barra('g2',j.dias,'msg',v=>N(v)+(v==1?' mensagem':' mensagens'));
  $('tb').innerHTML=j.dias.length?'<table><thead><tr><th>Dia</th><th>Custo</th><th>Mensagens</th><th>Custo/msg</th><th>Impressões</th><th>Alcance</th><th>Cliques</th><th>Custo/clique</th></tr></thead><tbody>'+[...j.dias].reverse().map(r=>`<tr><td>${D(r.d)}</td><td>${R(r.gasto)}</td><td>${N(r.msg)}</td><td>${dv(r.gasto,r.msg)}</td><td>${N(r.imp)}</td><td>${N(r.alc)}</td><td>${N(r.cliq)}</td><td>${dv(r.gasto,r.cliq)}</td></tr>`).join('')+'</tbody></table>':'<p class="vz">Nenhum anúncio rodou nestas datas.</p>'}
 function barra(id,ds,k,f){const e=$(id);if(!ds.length){e.innerHTML='<p class="vz">Nenhum anúncio rodou nestas datas.</p>';return}
+ {const m=Object.fromEntries(ds.map(r=>[r.d,r])),o=[];for(let t=Date.parse(ds[0].d),z=Date.parse(ds[ds.length-1].d);t<=z;t+=864e5){const d=new Date(t).toISOString().slice(0,10);o.push(m[d]||{d,gasto:0,msg:0})}ds=o}
  const W=e.clientWidth||320,H=190,B=22,T=34,n=ds.length,st=W/n,w=Math.min(24,Math.max(3,st-2)),mx=Math.max(...ds.map(r=>r[k]),1),pl=Math.ceil(44/st);
  e.innerHTML=`<svg viewBox="0 0 ${W} ${H}"><line x1="0" x2="${W}" y1="${H-B}" y2="${H-B}" stroke="#dde5da"/>`+ds.map((r,i)=>{const h=(H-B-T)*r[k]/mx,c=st*i+st/2,y=H-B-h,q=Math.min(4,h,w/2);
  return `<g tabindex="0" data-i="${i}" aria-label="${D(r.d)}: ${f(r[k])}"><rect x="${st*i}" y="0" width="${st}" height="${H}" fill="transparent"/><path class="b" d="M${c-w/2} ${H-B}V${y+q}q0 ${-q} ${q} ${-q}H${c+w/2-q}q${q} 0 ${q} ${q}V${H-B}Z"/>${(n-1-i)%pl==0?`<text x="${Math.min(W-16,Math.max(16,c))}" y="${H-4}" text-anchor="middle">${D(r.d)}</text>`:''}</g>`}).join('')+'</svg><div class="tip" hidden></div>';
  const tp=e.querySelector('.tip');e.querySelectorAll('g').forEach(g=>{const s=()=>{const i=+g.dataset.i;tp.textContent=D(ds[i].d)+' · '+f(ds[i][k]);tp.hidden=false;const m=tp.offsetWidth/2;tp.style.left=Math.min(W-m,Math.max(m,st*i+st/2))+'px'};g.onpointerenter=s;g.onfocus=s;g.onclick=s;g.onpointerleave=g.onblur=()=>tp.hidden=true})}
 $('lg').onsubmit=e=>{e.preventDefault();S={usuario:$('u').value.trim(),senha:$('p').value};$('er').textContent='';$('ent').disabled=true;ir()};
 $('per').onclick=e=>{const b=e.target.closest('button');if(!b)return;P=b.dataset.p;document.querySelectorAll('#per button').forEach(x=>x.classList.toggle('on',x==b));$('dt').hidden=P!='esc';if(P=='esc'){if(!$('de').value){$('de').value=dia(6);$('ate').value=dia(0)}}else ir()};
-$('ver').onclick=ir;if(S.usuario)ir();setInterval(()=>{if(!document.hidden&&!$('app').hidden&&P!='esc')ir()},300000);
+$('ver').onclick=ir;if(S.usuario)ir();setInterval(()=>{if(!document.hidden&&!$('app').hidden&&P!='esc')ir()},60000);
 </script></body></html>
