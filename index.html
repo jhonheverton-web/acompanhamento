@@ -45,16 +45,20 @@ const API='https://n8n-7nyi.srv1956981.hstgr.cloud/webhook/trk/natureza',$=i=>do
 const R=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),N=v=>v.toLocaleString('pt-BR'),dv=(a,b)=>b?R(a/b):'–',D=d=>d.slice(8)+'/'+d.slice(5,7);
 const dia=n=>new Date(Date.now()-3*36e5-n*864e5).toISOString().slice(0,10);
 let S={},P='mes',seq=0;try{S=JSON.parse(localStorage.natureza||'{}')}catch(e){}
-function faixa(){const h=dia(0);return P=='hoje'?[h,h]:P=='ontem'?[dia(1),dia(1)]:P=='7'?[dia(6),h]:P=='mes'?[h.slice(0,8)+'01',h]:[$('de').value,$('ate').value]}
+function faixa(p=P){const h=dia(0);return p=='hoje'?[h,h]:p=='ontem'?[dia(1),dia(1)]:p=='7'?[dia(6),h]:p=='mes'?[h.slice(0,8)+'01',h]:[$('de').value,$('ate').value]}
+const C={};
+async function pede(de,ate){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...S,de,ate})});const j=await r.json();if(j.ok)C[de+ate]=j;return j}
 async function ir(){const [de,ate]=faixa();if(!de||!ate||de>ate){$('st').textContent='Escolha a data inicial e a final.';return}
- const n=++seq;$('app').classList.add('ld');
- try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...S,de,ate})});const j=await r.json();if(n!=seq)return;
+ const n=++seq,c=C[de+ate];if(c&&!$('app').hidden){$('app').classList.remove('ld');pinta(c)}else{$('app').classList.add('ld');$('st').textContent='Carregando…'}
+ try{const j=await pede(de,ate);if(n!=seq)return;
   if(j.auth===false){sair('Usuário ou senha incorretos.');return}if(!j.ok)throw 0;
   try{localStorage.natureza=JSON.stringify(S)}catch(e){}
-  $('lg').hidden=true;$('app').hidden=false;pinta(j)
- }catch(e){if(n!=seq)return;const m='Não foi possível carregar os números. Tente de novo em instantes.';$('app').hidden?$('er').textContent=m:$('st').textContent=m}
- finally{if(n==seq){$('app').classList.remove('ld');$('ent').disabled=false}}}
-function sair(m){S={};try{localStorage.removeItem('natureza')}catch(e){}$('app').hidden=true;$('lg').hidden=false;$('er').textContent=m}
+  const novo=$('app').hidden;$('lg').hidden=true;$('app').hidden=false;pinta(j);
+  if(novo)for(const p of ['hoje','ontem','7'])pede(...faixa(p)).catch(()=>{})
+ }catch(e){if(n!=seq||c)return;const m='Não foi possível carregar os números. Tente de novo em instantes.';$('app').hidden?$('er').textContent=m:$('st').textContent=m;return}
+ finally{if(n==seq)$('ent').disabled=false}
+ if(n==seq)$('app').classList.remove('ld')}
+function sair(m){S={};for(const k in C)delete C[k];try{localStorage.removeItem('natureza')}catch(e){}$('app').hidden=true;$('lg').hidden=false;$('er').textContent=m}
 function pinta(j){const t=j.tot,q=new Date(j.at).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
  $('st').textContent=(j.de==j.ate?D(j.de):D(j.de)+' a '+D(j.ate))+' · dados até '+q;
  $('gasto').textContent=R(t.gasto);$('nd').textContent=j.dias.length+(j.dias.length==1?' dia':' dias')+' com anúncio';
