@@ -16,7 +16,7 @@ button{cursor:pointer}button:hover{border-color:var(--g)}:focus-visible{outline:
 header{background:var(--gd);color:#fff}header>div,main{max-width:1080px;margin:0 auto;padding:22px 20px}
 header h1{font-size:24px;font-weight:800;line-height:1.2}header p{color:#fff;opacity:.85;font-size:14px;margin-top:2px}
 main{display:flex;flex-direction:column;gap:18px;padding-bottom:48px}
-.k2{display:grid;grid-template-columns:1fr 1fr;gap:12px}#cli{display:flex;gap:8px;flex-wrap:wrap}#av{background:#fff7e0;border:1px solid #ecd08a;color:#6b4a00;border-radius:10px;padding:12px 14px;font-size:14px}
+.k5{grid-template-columns:repeat(5,1fr)}.k2{display:grid;grid-template-columns:1fr 1fr;gap:12px}#cli{display:flex;gap:8px;flex-wrap:wrap}#av{background:#fff7e0;border:1px solid #ecd08a;color:#6b4a00;border-radius:10px;padding:12px 14px;font-size:14px}
 .per{display:flex;gap:8px;flex-wrap:wrap}.dt{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .top{display:grid;grid-template-columns:1fr 1fr;gap:12px}.k4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .cd,.bx{background:var(--c);border:1px solid var(--ln);border-radius:14px;padding:18px;min-width:0}
@@ -30,7 +30,7 @@ main{display:flex;flex-direction:column;gap:18px;padding-bottom:48px}
 th,td{text-align:right;padding:10px;border-bottom:1px solid var(--ln);white-space:nowrap}th{color:var(--mu);font-weight:600;font-size:13px}th:first-child,td:first-child{text-align:left;padding-left:0}
 tr:last-child td{border:0}.vz{color:var(--mu);padding:20px 0}
 #app.ld main>:not(.per):not(.dt):not(#cli){opacity:.45}
-@media(max-width:760px){header>div,main{padding-left:16px;padding-right:16px}.k4{grid-template-columns:1fr 1fr}.gr{grid-template-columns:1fr}.top b{font-size:27px}.cd{padding:14px}.cd b{font-size:22px}.top .cd b{font-size:23px}.per button{padding:10px 12px}.dt input{flex:1;min-width:0}}
+@media(max-width:760px){header>div,main{padding-left:16px;padding-right:16px}.k4{grid-template-columns:1fr 1fr}.lg{grid-column:1/-1}.gr{grid-template-columns:1fr}.top b{font-size:27px}.cd{padding:14px}.cd b{font-size:22px}.top .cd b{font-size:23px}.per button{padding:10px 12px}.dt input{flex:1;min-width:0}}
 </style></head><body>
 <form id="lg"><h1>Acompanhamento dos anúncios</h1><p>Entre com o seu usuário e senha</p>
 <input id="u" placeholder="Usuário" aria-label="Usuário" autocomplete="username" autocapitalize="none"><input id="p" type="password" placeholder="Senha" aria-label="Senha" autocomplete="current-password">
@@ -41,7 +41,7 @@ tr:last-child td{border:0}.vz{color:var(--mu);padding:20px 0}
 <div class="dt" id="dt" hidden><input type="date" id="de" aria-label="Data inicial"><input type="date" id="ate" aria-label="Data final"><button id="ver" class="on">Ver</button></div>
 <div id="av" role="status" hidden></div>
 <div class="top"><div class="cd"><span>Custo do tráfego</span><b id="gasto"></b><small id="nd"></small></div><div class="cd"><span>Custo por mensagem</span><b id="cpm"></b><small id="msg"></small></div></div>
-<div class="k4"><div class="cd"><span>Impressões</span><b id="imp"></b><small>vezes que o anúncio apareceu</small></div><div class="cd"><span>Alcance</span><b id="alc"></b><small id="alcn"></small></div><div class="cd"><span>Cliques</span><b id="cliq"></b><small>no link do anúncio</small></div><div class="cd"><span>Custo por clique</span><b id="cpc"></b><small>no link do anúncio</small></div></div>
+<div class="k4 k5"><div class="cd"><span>Impressões</span><b id="imp"></b><small>vezes que o anúncio apareceu</small></div><div class="cd"><span>Alcance</span><b id="alc"></b><small id="alcn"></small></div><div class="cd lg"><span>Engajamento com os anúncios</span><b id="eng"></b><small>cliques, reações, comentários, vídeos vistos e outras interações</small></div><div class="cd"><span>Quantidade de cliques</span><b id="cliq"></b><small>no link do anúncio</small></div><div class="cd"><span>Custo por clique</span><b id="cpc"></b><small>no link do anúncio</small></div></div>
 <div class="k2" id="soc" hidden><div class="cd"><span>Curtidas</span><b id="curt"></b><small>e outras reações nos anúncios</small></div><div class="cd"><span>Comentários</span><b id="com"></b><small>nos anúncios</small></div></div>
 <div class="gr"><div class="bx"><h2>Custo do tráfego por dia</h2><div class="ch" id="g1"></div></div><div class="bx"><h2>Mensagens por dia</h2><div class="ch" id="g2"></div></div></div>
 <div class="bx"><h2>Dia a dia</h2><div class="tw" id="tb"></div></div>
@@ -57,7 +57,7 @@ async function pede(de,ate){const k=ch(de,ate),r=await fetch(API,{method:'POST',
 async function ir(){const [de,ate]=faixa();if(!de||!ate||de>ate){$('st').textContent='Escolha a data inicial e a final.';return}
  const n=++seq,c=C[ch(de,ate)];if(c&&!$('app').hidden){$('app').classList.remove('ld');pinta(c)}else{$('app').classList.add('ld');$('st').textContent='Carregando…'}
  try{const j=await pede(de,ate);if(n!=seq)return;
-  if(j.auth===false){sair('Usuário ou senha incorretos.');return}if(!j.ok){if(!$('app').hidden){quem(j);$('av').hidden=true;for(const i of ['gasto','nd','cpm','msg','imp','alc','alcn','cliq','cpc','curt','com','g1','g2','tb'])$(i).textContent='–'}throw 0}
+  if(j.auth===false){sair('Usuário ou senha incorretos.');return}if(!j.ok){if(!$('app').hidden){quem(j);$('av').hidden=true;for(const i of ['gasto','nd','cpm','msg','imp','alc','alcn','eng','cliq','cpc','curt','com','g1','g2','tb'])$(i).textContent='–'}throw 0}
   try{localStorage.natureza=JSON.stringify(S)}catch(e){}
   const novo=$('app').hidden;$('lg').hidden=true;$('app').hidden=false;scrollTo(0,novo?0:scrollY);pinta(j);
   if(novo)for(const p of ['hoje','ontem','7'])pede(...faixa(p)).catch(()=>{})
@@ -75,9 +75,9 @@ function pinta(j){quem(j);const t=j.tot,q=new Date(j.at).toLocaleString('pt-BR',
  $('gasto').textContent=R(t.gasto);$('nd').textContent=j.dias.length+(j.dias.length==1?' dia':' dias')+' com anúncio';
  $('cpm').textContent=dv(t.gasto,t.msg);$('msg').textContent=N(t.msg)+(t.msg==1?' mensagem recebida':' mensagens recebidas');
  $('imp').textContent=N(t.imp);$('alc').textContent=t.alc==null?'–':N(t.alc);$('alcn').textContent=t.alc==null?'indisponível para estas datas':'pessoas diferentes';
- $('cliq').textContent=N(t.cliq);$('cpc').textContent=dv(t.gasto,t.cliq);
+ $('eng').textContent=N(t.eng||0);$('cliq').textContent=N(t.cliq);$('cpc').textContent=dv(t.gasto,t.cliq);
  barra('g1',j.dias,'gasto',R);barra('g2',j.dias,'msg',v=>N(v)+(v==1?' mensagem':' mensagens'));
- $('tb').innerHTML=j.dias.length?'<table><thead><tr><th>Dia</th><th>Custo</th><th>Mensagens</th><th>Custo/msg</th><th>Impressões</th><th>Alcance</th><th>Cliques</th><th>Custo/clique</th></tr></thead><tbody>'+[...j.dias].reverse().map(r=>`<tr><td>${D(r.d)}</td><td>${R(r.gasto)}</td><td>${N(r.msg)}</td><td>${dv(r.gasto,r.msg)}</td><td>${N(r.imp)}</td><td>${N(r.alc)}</td><td>${N(r.cliq)}</td><td>${dv(r.gasto,r.cliq)}</td></tr>`).join('')+'</tbody></table>':'<p class="vz">Nenhum anúncio rodou nestas datas.</p>'}
+ $('tb').innerHTML=j.dias.length?'<table><thead><tr><th>Dia</th><th>Custo</th><th>Mensagens</th><th>Custo/msg</th><th>Impressões</th><th>Alcance</th><th>Engajamento</th><th>Cliques</th><th>Custo/clique</th></tr></thead><tbody>'+[...j.dias].reverse().map(r=>`<tr><td>${D(r.d)}</td><td>${R(r.gasto)}</td><td>${N(r.msg)}</td><td>${dv(r.gasto,r.msg)}</td><td>${N(r.imp)}</td><td>${N(r.alc)}</td><td>${N(r.eng||0)}</td><td>${N(r.cliq)}</td><td>${dv(r.gasto,r.cliq)}</td></tr>`).join('')+'</tbody></table>':'<p class="vz">Nenhum anúncio rodou nestas datas.</p>'}
 function barra(id,ds,k,f){const e=$(id);if(!ds.length){e.innerHTML='<p class="vz">Nenhum anúncio rodou nestas datas.</p>';return}
  {const m=Object.fromEntries(ds.map(r=>[r.d,r])),o=[];for(let t=Date.parse(ds[0].d),z=Date.parse(ds[ds.length-1].d);t<=z;t+=864e5){const d=new Date(t).toISOString().slice(0,10);o.push(m[d]||{d,gasto:0,msg:0})}ds=o}
  const W=e.clientWidth||320,H=190,B=22,T=34,n=ds.length,st=W/n,w=Math.min(24,Math.max(3,st-2)),mx=Math.max(...ds.map(r=>r[k]),1),pl=Math.ceil(44/st);
