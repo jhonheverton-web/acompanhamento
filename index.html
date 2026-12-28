@@ -1,19 +1,22 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#14532d"><title>Espaço Natureza | Acompanhamento</title>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#14532d"><title>Acompanhamento dos anúncios</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M5 27C3 12 13 4 28 4c0 15-8 23-19 20' fill='%2315803d'/></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f3f6f1;--c:#fff;--ln:#dde5da;--tx:#17231a;--mu:#5b6b5f;--g:#15803d;--gd:#14532d}
+[data-c=micaelly]{--bg:#f8f4f5;--ln:#eadfe3;--tx:#2a1a20;--mu:#735f67;--g:#a8325e;--gd:#5e1733}
+[data-c=reserva]{--bg:#f2f5f8;--ln:#dbe3ea;--tx:#16212b;--mu:#586875;--g:#1d6a96;--gd:#123e59}
 [hidden]{display:none!important}*{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--tx);font:15px/1.45 Figtree,system-ui,sans-serif}
 button,input{font:600 14px Figtree,system-ui,sans-serif;color:var(--tx);background:var(--c);border:1px solid var(--ln);border-radius:10px;padding:10px 14px;min-height:44px}
-button{cursor:pointer}button:hover{border-color:var(--g)}:focus-visible{outline:3px solid #86efac;outline-offset:1px}
+button{cursor:pointer}button:hover{border-color:var(--g)}:focus-visible{outline:3px solid #60a5fa;outline-offset:1px}
 .on{background:var(--g);border-color:var(--g);color:#fff}
 #lg{max-width:360px;margin:14vh auto 0;padding:0 20px;display:flex;flex-direction:column;gap:12px}
 #lg h1{font-size:28px;font-weight:800;line-height:1.15}#lg p{color:var(--mu);margin-bottom:8px}#lg input,#lg button{font-size:16px;padding:13px 14px}
 #er{color:#b91c1c;min-height:22px}
 header{background:var(--gd);color:#fff}header>div,main{max-width:1080px;margin:0 auto;padding:22px 20px}
-header h1{font-size:24px;font-weight:800;line-height:1.2}header p{color:#cfe6d5;font-size:14px;margin-top:2px}
+header h1{font-size:24px;font-weight:800;line-height:1.2}header p{color:#fff;opacity:.85;font-size:14px;margin-top:2px}
 main{display:flex;flex-direction:column;gap:18px;padding-bottom:48px}
+.k2{display:grid;grid-template-columns:1fr 1fr;gap:12px}#cli{display:flex;gap:8px;flex-wrap:wrap}#av{background:#fff7e0;border:1px solid #ecd08a;color:#6b4a00;border-radius:10px;padding:12px 14px;font-size:14px}
 .per{display:flex;gap:8px;flex-wrap:wrap}.dt{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .top{display:grid;grid-template-columns:1fr 1fr;gap:12px}.k4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .cd,.bx{background:var(--c);border:1px solid var(--ln);border-radius:14px;padding:18px;min-width:0}
@@ -26,17 +29,20 @@ main{display:flex;flex-direction:column;gap:18px;padding-bottom:48px}
 .tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
 th,td{text-align:right;padding:10px;border-bottom:1px solid var(--ln);white-space:nowrap}th{color:var(--mu);font-weight:600;font-size:13px}th:first-child,td:first-child{text-align:left;padding-left:0}
 tr:last-child td{border:0}.vz{color:var(--mu);padding:20px 0}
-#app.ld main>:not(.per):not(.dt){opacity:.45}
+#app.ld main>:not(.per):not(.dt):not(#cli){opacity:.45}
 @media(max-width:760px){header>div,main{padding-left:16px;padding-right:16px}.k4{grid-template-columns:1fr 1fr}.gr{grid-template-columns:1fr}.top b{font-size:27px}.cd{padding:14px}.cd b{font-size:22px}.top .cd b{font-size:23px}.per button{padding:10px 12px}.dt input{flex:1;min-width:0}}
 </style></head><body>
-<form id="lg"><h1>Espaço Natureza</h1><p>Acompanhamento dos anúncios</p>
+<form id="lg"><h1>Acompanhamento dos anúncios</h1><p>Entre com o seu usuário e senha</p>
 <input id="u" placeholder="Usuário" aria-label="Usuário" autocomplete="username" autocapitalize="none"><input id="p" type="password" placeholder="Senha" aria-label="Senha" autocomplete="current-password">
 <button class="on" id="ent">Entrar</button><div id="er" role="alert"></div></form>
-<div id="app" hidden><header><div><h1>Espaço Natureza</h1><p id="st"></p></div></header><main>
+<div id="app" hidden><header><div><h1 id="nm"></h1><p id="st"></p></div></header><main>
+<div id="cli" role="group" aria-label="Cliente" hidden></div>
 <div class="per" id="per"><button data-p="hoje">Hoje</button><button data-p="ontem">Ontem</button><button data-p="7">7 dias</button><button data-p="mes" class="on">Este mês</button><button data-p="esc">Escolher datas</button></div>
 <div class="dt" id="dt" hidden><input type="date" id="de" aria-label="Data inicial"><input type="date" id="ate" aria-label="Data final"><button id="ver" class="on">Ver</button></div>
+<div id="av" role="status" hidden></div>
 <div class="top"><div class="cd"><span>Custo do tráfego</span><b id="gasto"></b><small id="nd"></small></div><div class="cd"><span>Custo por mensagem</span><b id="cpm"></b><small id="msg"></small></div></div>
 <div class="k4"><div class="cd"><span>Impressões</span><b id="imp"></b><small>vezes que o anúncio apareceu</small></div><div class="cd"><span>Alcance</span><b id="alc"></b><small id="alcn"></small></div><div class="cd"><span>Cliques</span><b id="cliq"></b><small>no link do anúncio</small></div><div class="cd"><span>Custo por clique</span><b id="cpc"></b><small>no link do anúncio</small></div></div>
+<div class="k2" id="soc" hidden><div class="cd"><span>Curtidas</span><b id="curt"></b><small>e outras reações nos anúncios</small></div><div class="cd"><span>Comentários</span><b id="com"></b><small>nos anúncios</small></div></div>
 <div class="gr"><div class="bx"><h2>Custo do tráfego por dia</h2><div class="ch" id="g1"></div></div><div class="bx"><h2>Mensagens por dia</h2><div class="ch" id="g2"></div></div></div>
 <div class="bx"><h2>Dia a dia</h2><div class="tw" id="tb"></div></div>
 </main></div>
@@ -46,21 +52,26 @@ const R=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),N=v=>v.to
 const dia=n=>new Date(Date.now()-3*36e5-n*864e5).toISOString().slice(0,10);
 let S={},P='mes',seq=0;try{S=JSON.parse(localStorage.natureza||'{}')}catch(e){}
 function faixa(p=P){const h=dia(0);return p=='hoje'?[h,h]:p=='ontem'?[dia(1),dia(1)]:p=='7'?[dia(6),h]:p=='mes'?[h.slice(0,8)+'01',h]:[$('de').value,$('ate').value]}
-const C={};
-async function pede(de,ate){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...S,de,ate})});const j=await r.json();if(j.ok)C[de+ate]=j;return j}
+const C={},ch=(de,ate)=>(S.cliente||"")+de+ate;
+async function pede(de,ate){const k=ch(de,ate),r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...S,de,ate})});const j=await r.json();if(j.ok)C[k]=j;return j}
 async function ir(){const [de,ate]=faixa();if(!de||!ate||de>ate){$('st').textContent='Escolha a data inicial e a final.';return}
- const n=++seq,c=C[de+ate];if(c&&!$('app').hidden){$('app').classList.remove('ld');pinta(c)}else{$('app').classList.add('ld');$('st').textContent='Carregando…'}
+ const n=++seq,c=C[ch(de,ate)];if(c&&!$('app').hidden){$('app').classList.remove('ld');pinta(c)}else{$('app').classList.add('ld');$('st').textContent='Carregando…'}
  try{const j=await pede(de,ate);if(n!=seq)return;
-  if(j.auth===false){sair('Usuário ou senha incorretos.');return}if(!j.ok)throw 0;
+  if(j.auth===false){sair('Usuário ou senha incorretos.');return}if(!j.ok){if(!$('app').hidden){quem(j);$('av').hidden=true;for(const i of ['gasto','nd','cpm','msg','imp','alc','alcn','cliq','cpc','curt','com','g1','g2','tb'])$(i).textContent='–'}throw 0}
   try{localStorage.natureza=JSON.stringify(S)}catch(e){}
-  const novo=$('app').hidden;$('lg').hidden=true;$('app').hidden=false;pinta(j);
+  const novo=$('app').hidden;$('lg').hidden=true;$('app').hidden=false;scrollTo(0,novo?0:scrollY);pinta(j);
   if(novo)for(const p of ['hoje','ontem','7'])pede(...faixa(p)).catch(()=>{})
  }catch(e){if(n!=seq||c)return;const m='Não foi possível carregar os números. Tente de novo em instantes.';$('app').hidden?$('er').textContent=m:$('st').textContent=m;return}
  finally{if(n==seq)$('ent').disabled=false}
  if(n==seq)$('app').classList.remove('ld')}
 function sair(m){S={};for(const k in C)delete C[k];try{localStorage.removeItem('natureza')}catch(e){}$('app').hidden=true;$('lg').hidden=false;$('er').textContent=m}
-function pinta(j){const t=j.tot,q=new Date(j.at).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+function quem(j){document.documentElement.dataset.c=j.cliente;$('nm').textContent=j.nome;document.title=j.nome+' | Acompanhamento';
+ document.querySelector('meta[name=theme-color]').content={micaelly:'#5e1733',reserva:'#123e59'}[j.cliente]||'#14532d';
+ const L=j.clientes||[];$('cli').hidden=L.length<2;$('cli').innerHTML=L.length<2?'':L.map(([k,n])=>`<button data-k="${k}"${k==j.cliente?' class="on" aria-pressed="true"':' aria-pressed="false"'}>${n}</button>`).join('');$('soc').hidden=!j.social}
+function pinta(j){quem(j);const t=j.tot,q=new Date(j.at).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
  $('st').textContent=(j.de==j.ate?D(j.de):D(j.de)+' a '+D(j.ate))+' · dados até '+q;
+ $('av').hidden=j.fonte!='base';$('av').textContent='Números atualizados até '+q+'. A atualização automática desta conta ainda não está ligada.';
+ $('curt').textContent=N(t.curt||0);$('com').textContent=N(t.com||0);
  $('gasto').textContent=R(t.gasto);$('nd').textContent=j.dias.length+(j.dias.length==1?' dia':' dias')+' com anúncio';
  $('cpm').textContent=dv(t.gasto,t.msg);$('msg').textContent=N(t.msg)+(t.msg==1?' mensagem recebida':' mensagens recebidas');
  $('imp').textContent=N(t.imp);$('alc').textContent=t.alc==null?'–':N(t.alc);$('alcn').textContent=t.alc==null?'indisponível para estas datas':'pessoas diferentes';
@@ -70,10 +81,11 @@ function pinta(j){const t=j.tot,q=new Date(j.at).toLocaleString('pt-BR',{timeZon
 function barra(id,ds,k,f){const e=$(id);if(!ds.length){e.innerHTML='<p class="vz">Nenhum anúncio rodou nestas datas.</p>';return}
  {const m=Object.fromEntries(ds.map(r=>[r.d,r])),o=[];for(let t=Date.parse(ds[0].d),z=Date.parse(ds[ds.length-1].d);t<=z;t+=864e5){const d=new Date(t).toISOString().slice(0,10);o.push(m[d]||{d,gasto:0,msg:0})}ds=o}
  const W=e.clientWidth||320,H=190,B=22,T=34,n=ds.length,st=W/n,w=Math.min(24,Math.max(3,st-2)),mx=Math.max(...ds.map(r=>r[k]),1),pl=Math.ceil(44/st);
- e.innerHTML=`<svg viewBox="0 0 ${W} ${H}"><line x1="0" x2="${W}" y1="${H-B}" y2="${H-B}" stroke="#dde5da"/>`+ds.map((r,i)=>{const h=(H-B-T)*r[k]/mx,c=st*i+st/2,y=H-B-h,q=Math.min(4,h,w/2);
+ e.innerHTML=`<svg viewBox="0 0 ${W} ${H}"><line x1="0" x2="${W}" y1="${H-B}" y2="${H-B}" stroke="var(--ln)"/>`+ds.map((r,i)=>{const h=(H-B-T)*r[k]/mx,c=st*i+st/2,y=H-B-h,q=Math.min(4,h,w/2);
  return `<g tabindex="0" data-i="${i}" aria-label="${D(r.d)}: ${f(r[k])}"><rect x="${st*i}" y="0" width="${st}" height="${H}" fill="transparent"/><path class="b" d="M${c-w/2} ${H-B}V${y+q}q0 ${-q} ${q} ${-q}H${c+w/2-q}q${q} 0 ${q} ${q}V${H-B}Z"/>${(n-1-i)%pl==0?`<text x="${Math.min(W-16,Math.max(16,c))}" y="${H-4}" text-anchor="middle">${D(r.d)}</text>`:''}</g>`}).join('')+'</svg><div class="tip" hidden></div>';
  const tp=e.querySelector('.tip');e.querySelectorAll('g').forEach(g=>{const s=()=>{const i=+g.dataset.i;tp.textContent=D(ds[i].d)+' · '+f(ds[i][k]);tp.hidden=false;const m=tp.offsetWidth/2;tp.style.left=Math.min(W-m,Math.max(m,st*i+st/2))+'px'};g.onpointerenter=s;g.onfocus=s;g.onclick=s;g.onpointerleave=g.onblur=()=>tp.hidden=true})}
 $('lg').onsubmit=e=>{e.preventDefault();S={usuario:$('u').value.trim(),senha:$('p').value};$('er').textContent='';$('ent').disabled=true;ir()};
+$('cli').onclick=e=>{const b=e.target.closest('button');if(!b||b.classList.contains('on'))return;S.cliente=b.dataset.k;document.querySelectorAll('#cli button').forEach(x=>x.classList.toggle('on',x==b));ir()};
 $('per').onclick=e=>{const b=e.target.closest('button');if(!b)return;P=b.dataset.p;document.querySelectorAll('#per button').forEach(x=>x.classList.toggle('on',x==b));$('dt').hidden=P!='esc';if(P=='esc'){if(!$('de').value){$('de').value=dia(6);$('ate').value=dia(0)}}else ir()};
 $('ver').onclick=ir;if(S.usuario)ir();setInterval(()=>{if(!document.hidden&&!$('app').hidden&&P!='esc')ir()},60000);
 </script></body></html>
