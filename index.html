@@ -40,10 +40,10 @@ tr:last-child td{border:0}.vz{color:var(--mu);padding:20px 0}
 <div class="per" id="per"><button data-p="hoje">Hoje</button><button data-p="ontem">Ontem</button><button data-p="7">7 dias</button><button data-p="mes" class="on">Este mês</button><button data-p="esc">Escolher datas</button></div>
 <div class="dt" id="dt" hidden><input type="date" id="de" aria-label="Data inicial"><input type="date" id="ate" aria-label="Data final"><button id="ver" class="on">Ver</button></div>
 <div id="av" role="status" hidden></div>
-<div class="top"><div class="cd"><span>Custo do tráfego</span><b id="gasto"></b><small id="nd"></small></div><div class="cd"><span>Custo por mensagem</span><b id="cpm"></b><small id="msg"></small></div></div>
+<div class="top"><div class="cd"><span>Valor gasto</span><b id="gasto"></b><small id="nd"></small></div><div class="cd"><span>Custo por mensagem</span><b id="cpm"></b><small id="msg"></small></div></div>
 <div class="k4 k5"><div class="cd"><span>Impressões</span><b id="imp"></b><small>vezes que o anúncio apareceu</small></div><div class="cd"><span>Alcance</span><b id="alc"></b><small id="alcn"></small></div><div class="cd lg"><span>Engajamento com os anúncios</span><b id="eng"></b><small>cliques, reações, comentários, vídeos vistos e outras interações</small></div><div class="cd"><span>Quantidade de cliques</span><b id="cliq"></b><small>no link do anúncio</small></div><div class="cd"><span>Custo por clique</span><b id="cpc"></b><small>no link do anúncio</small></div></div>
 <div class="k2" id="soc" hidden><div class="cd"><span>Curtidas</span><b id="curt"></b><small>e outras reações nos anúncios</small></div><div class="cd"><span>Comentários</span><b id="com"></b><small>nos anúncios</small></div></div>
-<div class="gr"><div class="bx"><h2>Custo do tráfego por dia</h2><div class="ch" id="g1"></div></div><div class="bx"><h2>Mensagens por dia</h2><div class="ch" id="g2"></div></div></div>
+<div class="gr"><div class="bx"><h2>Valor gasto por dia</h2><div class="ch" id="g1"></div></div><div class="bx"><h2>Mensagens por dia</h2><div class="ch" id="g2"></div></div></div>
 <div class="bx"><h2>Dia a dia</h2><div class="tw" id="tb"></div></div>
 </main></div>
 <script>
@@ -77,7 +77,7 @@ function pinta(j){quem(j);const t=j.tot,q=new Date(j.at).toLocaleString('pt-BR',
  $('imp').textContent=N(t.imp);$('alc').textContent=t.alc==null?'–':N(t.alc);$('alcn').textContent=t.alc==null?'indisponível para estas datas':'pessoas diferentes';
  $('eng').textContent=N(t.eng||0);$('cliq').textContent=N(t.cliq);$('cpc').textContent=dv(t.gasto,t.cliq);
  barra('g1',j.dias,'gasto',R);barra('g2',j.dias,'msg',v=>N(v)+(v==1?' mensagem':' mensagens'));
- $('tb').innerHTML=j.dias.length?'<table><thead><tr><th>Dia</th><th>Custo</th><th>Mensagens</th><th>Custo/msg</th><th>Impressões</th><th>Alcance</th><th>Engajamento</th><th>Cliques</th><th>Custo/clique</th></tr></thead><tbody>'+[...j.dias].reverse().map(r=>`<tr><td>${D(r.d)}</td><td>${R(r.gasto)}</td><td>${N(r.msg)}</td><td>${dv(r.gasto,r.msg)}</td><td>${N(r.imp)}</td><td>${N(r.alc)}</td><td>${N(r.eng||0)}</td><td>${N(r.cliq)}</td><td>${dv(r.gasto,r.cliq)}</td></tr>`).join('')+'</tbody></table>':'<p class="vz">Nenhum anúncio rodou nestas datas.</p>'}
+ $('tb').innerHTML=j.dias.length?'<table><thead><tr><th>Dia</th><th>Valor gasto</th><th>Mensagens</th><th>Custo/msg</th><th>Impressões</th><th>Alcance</th><th>Engajamento</th><th>Cliques</th><th>Custo/clique</th></tr></thead><tbody>'+[...j.dias].reverse().map(r=>`<tr><td>${D(r.d)}</td><td>${R(r.gasto)}</td><td>${N(r.msg)}</td><td>${dv(r.gasto,r.msg)}</td><td>${N(r.imp)}</td><td>${N(r.alc)}</td><td>${N(r.eng||0)}</td><td>${N(r.cliq)}</td><td>${dv(r.gasto,r.cliq)}</td></tr>`).join('')+'</tbody></table>':'<p class="vz">Nenhum anúncio rodou nestas datas.</p>'}
 function barra(id,ds,k,f){const e=$(id);if(!ds.length){e.innerHTML='<p class="vz">Nenhum anúncio rodou nestas datas.</p>';return}
  {const m=Object.fromEntries(ds.map(r=>[r.d,r])),o=[];for(let t=Date.parse(ds[0].d),z=Date.parse(ds[ds.length-1].d);t<=z;t+=864e5){const d=new Date(t).toISOString().slice(0,10);o.push(m[d]||{d,gasto:0,msg:0})}ds=o}
  const W=e.clientWidth||320,H=190,B=22,T=34,n=ds.length,st=W/n,w=Math.min(24,Math.max(3,st-2)),mx=Math.max(...ds.map(r=>r[k]),1),pl=Math.ceil(44/st);
