@@ -47,7 +47,7 @@ tr:last-child td{border:0}.vz{color:var(--mu);padding:20px 0}
 <div class="bx"><h2>Dia a dia</h2><div class="tw" id="tb"></div></div>
 </main></div>
 <script>
-const API='https://n8n-7nyi.srv1956981.hstgr.cloud/webhook/trk/natureza',$=i=>document.getElementById(i);
+const API='https://n8n-7nyi.vps.escalatrack.com/webhook/trk/natureza',$=i=>document.getElementById(i);
 const R=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),N=v=>v.toLocaleString('pt-BR'),dv=(a,b)=>b?R(a/b):'–',D=d=>d.slice(8)+'/'+d.slice(5,7);
 const dia=n=>new Date(Date.now()-3*36e5-n*864e5).toISOString().slice(0,10);
 let S={},P='mes',seq=0;try{S=JSON.parse(localStorage.natureza||'{}')}catch(e){}
